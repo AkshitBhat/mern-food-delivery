@@ -7,6 +7,8 @@ import 'dotenv/config'
 import cartRouter from "./routes/cartRoute.js"
 import orderRouter from "./routes/orderRoute.js"
 
+import paymentRoutes from "./routes/paymentRoute.js";
+
 
 // app config
 const app = express()
@@ -28,9 +30,11 @@ app.use("/api/order",orderRouter)
 
 
 
+
 app.get("/",(req,res)=>{
     res.send("API Working")
 })
+app.use("/api/payment", paymentRoutes);
 
 app.listen(PORT,()=>{
     console.log(`Server Started on http://localhost:${PORT}`)

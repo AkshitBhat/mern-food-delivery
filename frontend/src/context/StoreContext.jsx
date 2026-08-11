@@ -1,4 +1,5 @@
 import axios from "axios";
+import { food_list as staticFoodList } from '../assets/assets';
 import { createContext, useEffect, useState } from "react";
 
 export const StoreContext = createContext(null)
@@ -8,7 +9,8 @@ const StoreContextProvider = ({children}) => {
     const [cartItems, setCartItems] = useState({});
     const url = "http://localhost:3000"
     const [token,setToken] = useState("")
-    const [food_list,setFoodList] = useState([])
+    // const [food_list,setFoodList] = useState([])
+    const [food_list, setFoodList] = useState(staticFoodList);
 
 
     const addToCart = async (itemId) => {
@@ -53,16 +55,26 @@ const StoreContextProvider = ({children}) => {
     }
 
 
+    // useEffect(()=>{
+    //     async function loadData() {
+    //         await fetchFoodList();
+    //         if (localStorage.getItem("token")) {
+    //             setToken(localStorage.getItem("token"));
+    //             await loadCartData(localStorage.getItem("token"));
+    //         }
+    //     }
+    //     loadData();
+    // },[])
     useEffect(()=>{
-        async function loadData() {
-            await fetchFoodList();
-            if (localStorage.getItem("token")) {
-                setToken(localStorage.getItem("token"));
-                await loadCartData(localStorage.getItem("token"));
-            }
+    async function loadData() {
+        // await fetchFoodList(); // Commented out to use static food_list
+        if (localStorage.getItem("token")) {
+            setToken(localStorage.getItem("token"));
+            await loadCartData(localStorage.getItem("token"));
         }
-        loadData();
-    },[])
+    }
+    loadData();
+},[])
 
 
     const contextValue = {
